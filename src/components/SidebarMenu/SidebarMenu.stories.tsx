@@ -13,13 +13,6 @@ export default meta;
 
 type Story = StoryObj<typeof SidebarMenu>;
 
-export const OneLevel: Story = {
-  args: {
-    open: true,
-    items: [{ label: "Home" }, { label: "About" }, { label: "Contact" }],
-  },
-};
-
 export const TwoLevels: Story = {
   args: {
     open: true,
@@ -27,11 +20,7 @@ export const TwoLevels: Story = {
       { label: "Dashboard" },
       {
         label: "Products",
-        children: [
-          { label: "Phones" },
-          { label: "Laptops" },
-          { label: "Accessories" },
-        ],
+        children: [{ label: "Phones" }, { label: "Laptops" }],
       },
       {
         label: "Services",
