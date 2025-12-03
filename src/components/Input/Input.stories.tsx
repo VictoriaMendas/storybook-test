@@ -4,6 +4,9 @@ import Input from "./Input";
 const meta: Meta<typeof Input> = {
   title: "Components/Input",
   component: Input,
+  argTypes: {
+    onChange: { action: "changed" },
+  },
 };
 
 export default meta;
@@ -12,7 +15,16 @@ type Story = StoryObj<typeof Input>;
 
 export const Text: Story = {
   args: {
+    type: "text",
     placeholder: "Enter text...",
+  },
+};
+
+export const TextClearable: Story = {
+  args: {
+    type: "text",
+    placeholder: "Clearable text...",
+    clearable: true,
   },
 };
 
@@ -23,9 +35,25 @@ export const Password: Story = {
   },
 };
 
-export const Clearable: Story = {
+export const PasswordClearable: Story = {
   args: {
-    placeholder: "Clearable input",
+    type: "password",
+    placeholder: "Password with clear",
+    clearable: true,
+  },
+};
+
+export const Number: Story = {
+  args: {
+    type: "number",
+    placeholder: "Enter number...",
+  },
+};
+
+export const NumberClearable: Story = {
+  args: {
+    type: "number",
+    placeholder: "Number with clear",
     clearable: true,
   },
 };

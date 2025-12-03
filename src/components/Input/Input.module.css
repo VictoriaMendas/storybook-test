@@ -1,26 +1,62 @@
 .wrapper {
-  position: relative;
   display: inline-flex;
-  align-items: center;
+  width: 280px;
+}
+
+.inputContainer {
+  position: relative;
+  width: 100%;
+  border: 2px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
 .input {
-  padding: 8px 32px 8px 8px;
-  font-size: 14px;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 40px 10px 12px;
+  font-size: 16px;
+}
+
+.inputContainer:hover {
+  border-color: #b0b0b0;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.12);
+}
+
+.inputContainer:focus-within {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.25), 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.icon,
+.clear {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .icon {
-  position: absolute;
-  right: 32px;
-  background: none;
-  border: none;
-  cursor: pointer;
+  right: 10px;
 }
 
 .clear {
-  position: absolute;
-  right: 8px;
-  background: none;
-  border: none;
-  cursor: pointer;
+  right: 36px;
+}
+
+.icon svg,
+.clear {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.icon:hover svg,
+.clear:hover {
+  opacity: 1;
 }
