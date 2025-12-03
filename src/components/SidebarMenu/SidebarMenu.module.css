@@ -1,4 +1,4 @@
-/* OVERLAY */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -9,20 +9,20 @@
   z-index: 900;
 }
 
-/* SIDEBAR PANEL */
+
 .sidebar {
   position: fixed;
   top: 0;
-  right: -320px;
+  right: -300px;
 
-  width: 320px;
-  max-width: 90%;
+  width: 300px;
   height: 100%;
 
-  background: #ffffff;
   padding: 24px;
+  background: #ffffff;
+  border-left: 3px solid #6a5acd; 
 
-  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
+  box-shadow: -6px 0 14px rgba(0, 0, 0, 0.2);
   transition: right 0.35s ease;
 
   z-index: 1000;
@@ -36,79 +36,87 @@
   right: 0;
 }
 
-/* MENU ITEM BUTTON */
+
 .button {
   width: 100%;
   background: none;
   border: none;
-  padding: 10px 4px;
 
-  font-size: 17px;
-  cursor: pointer;
+  padding: 10px 0;
   text-align: left;
 
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
 
-  transition: background 0.2s ease, padding-left 0.2s ease;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+
+  color: #333;
+  transition: background 0.25s ease, color 0.25s ease, padding-left 0.2s ease;
+}
+
+.itemContent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .button:hover {
-  background: rgba(0, 0, 0, 0.05);
-  padding-left: 6px;
+  background: rgba(106, 90, 205, 0.12);
+  color: #6a5acd;
+  padding-left: 8px;
 }
 
 .button:focus {
-  background: rgba(0, 0, 0, 0.1);
   outline: none;
+  background: rgba(106, 90, 205, 0.18);
+  color: #6a5acd;
 }
 
-/* ACTIVE ITEM */
-.active {
-  font-weight: 600;
-  background: rgba(0, 0, 0, 0.08);
+.itemIcon {
+  font-size: 20px;
 }
 
-/* ARROW ICON */
-.arrow {
-  font-size: 14px;
-  opacity: 0.7;
-}
-
-/* SUBMENU CONTAINER (animated accordion) */
 .submenu {
   overflow: hidden;
+
   max-height: 0;
   opacity: 0;
 
   margin-left: 12px;
-
   transition: max-height 0.35s ease, opacity 0.25s ease;
 }
 
 .submenu.open {
   opacity: 1;
-  max-height: 240px;
+  max-height: 250px;
 }
 
 .subItem {
-  padding: 6px 0 6px 4px;
-  font-size: 15px;
+  padding: 6px 0;
+  font-size: 16px;
   cursor: pointer;
-
-  transition: background 0.2s ease, padding-left 0.2s ease;
+  transition: color 0.25s ease, background 0.25s ease, padding-left 0.2s ease;
 }
 
 .subItem:hover {
-  background: rgba(0, 0, 0, 0.05);
-  padding-left: 8px;
+  color: #6a5acd;
+  background: rgba(106, 90, 205, 0.1);
+  padding-left: 10px;
 }
 
-/* RESPONSIVE */
+/* ARROW */
+.arrow {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+
 @media (max-width: 480px) {
   .sidebar {
-    width: 90%;
-    right: -90%;
+    width: 85%;
+    right: -85%;
   }
 }
